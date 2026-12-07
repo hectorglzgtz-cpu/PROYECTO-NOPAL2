@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Proyecto Nopal · Tercer grado</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f4ec;--sf:#fff;--tx:#1f2a1f;--mu:#5d6a5d;--ac:#2f7d4f;--ac2:#c2410c;--bd:#dcd8c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141a15;--sf:#1e271f;--tx:#e8efe6;--mu:#9fb09f;--ac:#5fc088;--ac2:#fb923c;--bd:#33402f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,sans-serif}
+header{padding:20px 16px 8px;max-width:900px;margin:auto}h1{margin:0;font-size:1.5rem}header p{margin:4px 0 0;color:var(--mu)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:900px;margin:auto;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{flex:none;border:1px solid var(--bd);background:var(--sf);color:var(--tx);padding:8px 14px;border-radius:20px;cursor:pointer;font:inherit;font-size:.9rem}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:900px;margin:auto;padding:8px 16px 40px}section{display:none}section.on{display:block}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin:10px 0}
+h2{font-size:1.2rem;margin:14px 0 6px}h3{margin:0 0 6px;font-size:1rem}.mu{color:var(--mu);font-size:.9rem}
+.q{border-left:4px solid var(--ac);font-weight:600}.warn{border-left:4px solid var(--ac2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+input,select,textarea{font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 9px;width:100%}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit}.btn.g{background:var(--sf);color:var(--tx);border:1px solid var(--bd)}
+label.ck{display:flex;gap:8px;align-items:flex-start;padding:3px 0;cursor:pointer}label.ck input{width:auto;margin-top:5px}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
+details{background:var(--sf);border:1px solid var(--bd);border-radius:12px;margin:8px 0;padding:10px 14px}summary{cursor:pointer;font-weight:600}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border-bottom:1px solid var(--bd);padding:6px;text-align:left}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 120px}.big{font-size:2.6rem;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+</style></head><body>
+<header><h1>🌵 El nopal: conocimientos del pasado para transformar nuestra escuela</h1>
+<p>Proyecto integrador · 3.º de secundaria · Historia, FCyE y Tecnología Informática · ABP · 2026–2027</p></header>
+<nav id="nav"></nav>
+<main>
+<section id="inicio">
+<div class="card q">¿De qué manera podemos recuperar los conocimientos tradicionales sobre el aprovechamiento del nopal para desarrollar una alternativa natural, económica y viable que contribuya al mejoramiento de los espacios de nuestra escuela?</div>
+<div class="card"><h3>Problemática</h3>Se necesita pintar algunos salones, pero no hay recursos económicos suficientes para comprar pintura. Los estudiantes investigarán si el nopal, aprovechado desde la antigüedad, puede ser base de una pintura natural. El nopal es una posibilidad a investigar, no una solución predeterminada.</div>
+<div class="card"><h3>Propósito</h3>Relacionar los conocimientos históricos sobre el origen, importancia y usos del nopal con un problema actual del entorno escolar, desarrollando pensamiento crítico, participación, colaboración y toma de decisiones.</div>
+<div class="card"><h3>Avance general</h3><div class="bar"><i id="gbar"></i></div><p class="mu" id="gtxt"></p></div>
+<h2>Disciplinas vinculadas</h2>
+<div class="grid">
+<div class="card"><h3>📜 Historia</h3><div class="mu">Origen y domesticación del nopal; usos tradicionales (alimento, medicina, materia prima); relación recursos–formas de vida; permanencia actual.</div></div>
+<div class="card"><h3>🤝 Formación Cívica y Ética</h3><div class="mu">Problemas de la comunidad escolar, participación y responsabilidad colectiva, toma de decisiones, cuidado responsable de los recursos.</div></div>
+<div class="card"><h3>💻 Tecnología Informática</h3><div class="mu">Pensamiento estratégico y creativo; implementar, dar seguimiento y evaluar propuestas según un plan.</div></div>
+</div></section>
+
+<section id="fases"><p class="mu">Marca las actividades completadas. El avance se guarda en este navegador.</p><div id="fl"></div></section>
+
+<section id="equipo"><h2>Equipo (3 a 6 integrantes)</h2>
+<div class="card"><div class="row"><input id="en" placeholder="Nombre del equipo"><input id="pn" placeholder="Nombre de integrante"><button class="btn" id="add">Agregar</button></div></div>
+<div class="card tbl"><table><thead><tr><th>Responsabilidad</th><th>Actividad</th><th>Responsable</th></tr></thead><tbody id="rl"></tbody></table></div>
+<p class="mu" id="eq"></p></section>
+
+<section id="lab"><h2>Registro de muestras experimentales</h2>
+<div class="card warn"><b>⚠️ Seguridad:</b> si se considera cal u otra sustancia irritante o corrosiva, solo la maneja un adulto capacitado con protección. No se aplica la mezcla en los salones hasta comprobar seguridad, adherencia, durabilidad y compatibilidad. Pruebas solo en cartón, madera u otras superficies de prueba.</div>
+<div class="card"><div class="row"><input id="mn" placeholder="Muestra (ej. M1 mucílago + ...)"><select id="ms"><option>Cartón</option><option>Madera</option><option>Otra</option></select></div>
+<div class="row" style="margin-top:8px" id="crit"></div><textarea id="mo" rows="2" placeholder="Observaciones, color, ajustes a la receta…" style="margin-top:8px"></textarea>
+<button class="btn" id="ma" style="margin-top:8px">Guardar muestra</button></div>
+<div class="card tbl"><table><thead><tr><th>Muestra</th><th>Sup.</th><th>Cons.</th><th>Apl.</th><th>Sec.</th><th>Adh.</th><th>Apar.</th><th>Resist.</th><th>Prom.</th><th></th></tr></thead><tbody id="mt"></tbody></table><p class="mu">Escala 1 (bajo) a 5 (alto). Comparar muestras ayuda a elegir la mejor.</p></div></section>
+
+<section id="costos"><h2>Materiales y costos estimados</h2>
+<div class="card"><div class="row"><input id="cn" placeholder="Material"><input id="cq" type="number" min="0" placeholder="Cantidad"><input id="cp" type="number" min="0" placeholder="Precio unitario $"><button class="btn" id="ca">Agregar</button></div></div>
+<div class="card tbl"><table><thead><tr><th>Material</th><th>Cant.</th><th>P.U.</th><th>Subtotal</th><th></th></tr></thead><tbody id="ct"></tbody></table><h3 style="margin-top:10px">Total: <span id="tot">$0.00</span></h3></div>
+<div class="card"><h3>Comparar con pintura comercial</h3><div class="row"><input id="lt" type="number" min="0" placeholder="Litros de mezcla obtenidos"><input id="pc" type="number" min="0" placeholder="Precio por litro comercial $"></div><p id="cmp" class="mu"></p></div>
+<div class="card"><h3>Materiales de referencia</h3><div class="mu">Nopales, agua y recipientes · coladores o telas · materiales complementarios investigados · brochas, guantes y protección · superficies de prueba · cuaderno de registro · fuentes de consulta.</div></div></section>
+
+<section id="expo"><h2>Exposición (máximo 10 min)</h2>
+<div class="card"><div class="big" id="clk">10:00</div><p class="mu" style="text-align:center" id="seg"></p>
+<div class="row"><button class="btn" id="st">▶ Iniciar</button><button class="btn g" id="rs">↺ Reiniciar</button></div></div>
+<div class="card tbl"><table><tbody id="et"></tbody></table></div>
+<div class="card"><h3>Producto final</h3><div class="mu">Muestra experimental de pintura natural a base de nopal, con investigación histórica, documentación del procedimiento, resultados y propuesta para mejorar los espacios escolares.</div></div></section>
+
+<section id="eval"><h2>Evaluación continua y formativa</h2>
+<div class="grid"><div class="card"><h3>Autoevaluación</h3><div class="mu">Aportaciones, dificultades y aprendizajes. Sin puntaje.</div></div>
+<div class="card"><h3>Coevaluación</h3><div class="mu">Valoración del trabajo de otros equipos.</div></div>
+<div class="card"><h3>Heteroevaluación</h3><div class="mu">Comisión Evaluadora: documento y exposición, con retroalimentación.</div></div></div>
+<div class="card"><h3>Mi autoevaluación (sin puntaje)</h3>
+<textarea id="a1" rows="2" placeholder="¿Qué aporté al equipo?"></textarea><textarea id="a2" rows="2" placeholder="¿Qué dificultades tuve?" style="margin-top:6px"></textarea><textarea id="a3" rows="2" placeholder="¿Qué aprendí del nopal y de la comunidad?" style="margin-top:6px"></textarea></div>
+<div class="card"><h3>Coevaluación de otro equipo</h3><div class="row"><input id="ce" placeholder="Equipo evaluado"></div><div id="cc"></div><textarea id="cm" rows="2" placeholder="Comentario para mejorar" style="margin-top:6px"></textarea></div>
+<div class="card"><h3>Qué se considera</h3><div class="mu">Análisis de la problemática, investigación histórica, integración de disciplinas, participación, trabajo colaborativo, experimentación, análisis de resultados y comunicación.</div></div>
+<button class="btn g" id="clr">Borrar todos mis datos</button></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+let S={};try{S=JSON.parse(localStorage.getItem('nopal')||'{}')}catch(e){}
+S.ck=S.ck||{};S.roles=S.roles||{};S.team=S.team||[];S.lab=S.lab||[];S.cost=S.cost||[];S.txt=S.txt||{};S.co=S.co||{};
+const save=()=>{try{localStorage.setItem('nopal',JSON.stringify(S))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tabs=[['inicio','Inicio'],['fases','Fases ABP'],['equipo','Equipo'],['lab','Laboratorio'],['costos','Costos'],['expo','Exposición'],['eval','Evaluación']];
+$('#nav').innerHTML=tabs.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('');
+function go(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==id));if(location.hash!='#'+id)history.replaceState(null,'','#'+id)}
+$('#nav').onclick=e=>{if(e.target.dataset.t)go(e.target.dataset.t)};
+const F=[["Presentación e identificación del problema","Reconocer una necesidad del entorno y analizar sus causas.",["Observar los espacios escolares e identificar necesidades","Analizar la problemática y sus causas","Lluvia de ideas con alternativas","Formular preguntas de investigación","Delimitar el problema del equipo"],"Registro de la problemática, lluvia de ideas y preguntas"],
+["Investigación y recuperación de conocimientos","Investigar antecedentes históricos del nopal y sus posibilidades actuales.",["Investigar origen y domesticación del nopal","Identificar usos tradicionales y actuales","Recuperar saberes de familiares y comunidad","Investigar propiedades del mucílago","Consultar experiencias de pinturas naturales","Comparar alternativas"],"Investigación histórica y registro de información"],
+["Análisis y diseño de posibles soluciones","Analizar la información y proponer una alternativa.",["Analizar y organizar la información","Identificar propiedades aprovechables","Comparar alternativas de pintura natural","Seleccionar y justificar una propuesta","Diseñar un procedimiento experimental","Listar materiales y estimar costos"],"Diseño de la propuesta y listado de materiales"],
+["Planeación y desarrollo de la propuesta","Llevar a la práctica la alternativa y comprobar su funcionamiento.",["Organizar materiales y repartir responsabilidades","Preparar el nopal para obtener mucílago","Seleccionar componentes compatibles (con seguridad)","Preparar muestras experimentales","Aplicar muestras en superficies de prueba","Registrar características de cada muestra"],"Muestras experimentales y registro del procedimiento"],
+["Evaluación, análisis de resultados y mejora","Valorar resultados y determinar si la propuesta es pertinente.",["Comparar las muestras","Identificar aciertos, dificultades y mejoras","Registrar resultados de las pruebas","Analizar costos de elaboración","Valorar viabilidad en espacios escolares","Elaborar conclusiones para la comunidad"],"Registro de resultados, comparación y propuesta de mejora"],
+["Presentación y comunicación de resultados","Compartir con la comunidad escolar proceso, aprendizajes y resultados.",["Presentar nombre y problemática","Explicar antecedentes históricos","Relacionar con la participación comunitaria","Describir alternativa y procedimiento","Mostrar muestras y explicar resultados","Compartir conclusiones y mejoras"],"Muestra, investigación, procedimiento, resultados y propuesta"]];
+let all=0;F.forEach(f=>all+=f[2].length);
+function renderF(){$('#fl').innerHTML=F.map((f,i)=>{const d=f[2].filter((_,j)=>S.ck[i+'-'+j]).length;return `<details ${i==S.open?'open':''}><summary>Fase ${i+1}. ${f[0]} <span class="mu">(${d}/${f[2].length})</span></summary><p class="mu">${f[1]}</p><div class="bar"><i style="width:${d/f[2].length*100}%"></i></div>${f[2].map((a,j)=>`<label class="ck"><input type="checkbox" data-k="${i}-${j}" ${S.ck[i+'-'+j]?'checked':''}> ${a}</label>`).join('')}<p class="mu"><i>Evidencia: ${f[3]}</i></p></details>`}).join('');prog()}
+function prog(){const n=Object.values(S.ck).filter(Boolean).length;$('#gbar').style.width=n/all*100+'%';$('#gtxt').textContent=`${n} de ${all} actividades completadas (${Math.round(n/all*100)}%)`}
+$('#fl').onchange=e=>{if(e.target.dataset.k){S.ck[e.target.dataset.k]=e.target.checked;save();renderF()}};
+$('#fl').addEventListener('toggle',e=>{if(e.target.open)S.open=[...document.querySelectorAll('#fl details')].indexOf(e.target)},true);
+const R=[["Investigación histórica","Recuperar información sobre el origen y los usos del nopal."],["Investigación del recurso natural","Identificar propiedades y posibilidades de aprovechamiento."],["Organización y materiales","Identificar recursos necesarios y sus posibles costos."],["Experimentación","Preparar y aplicar las muestras."],["Registro de resultados","Documentar observaciones, resultados y modificaciones."],["Comunicación","Organizar y presentar los resultados."]];
+function renderE(){$('#en').value=S.tname||'';$('#rl').innerHTML=R.map((r,i)=>`<tr><td><b>${r[0]}</b></td><td class="mu">${r[1]}</td><td><select data-r="${i}"><option value="">—</option>${S.team.map(p=>`<option ${S.roles[i]==p?'selected':''}>${esc(p)}</option>`).join('')}</select></td></tr>`).join('');
+$('#eq').innerHTML=S.team.length?`Integrantes (${S.team.length}/6): `+S.team.map((p,i)=>`${esc(p)} <a href="#" data-x="${i}">✕</a>`).join(' · ')+(S.team.length<3?' — se recomiendan mínimo 3':''):'Agrega de 3 a 6 integrantes.'}
+$('#add').onclick=()=>{const v=$('#pn').value.trim();if(!v)return;if(S.team.length>=6){alert('Máximo 6 integrantes');return}S.team.push(v);$('#pn').value='';save();renderE()};
+$('#en').oninput=e=>{S.tname=e.target.value;save()};
+$('#rl').onchange=e=>{if(e.target.dataset.r!=null){S.roles[e.target.dataset.r]=e.target.value;save()}};
+$('#eq').onclick=e=>{if(e.target.dataset.x!=null){e.preventDefault();const p=S.team.splice(+e.target.dataset.x,1)[0];for(const k in S.roles)if(S.roles[k]==p)delete S.roles[k];save();renderE()}};
+const C=["Consistencia","Facilidad de aplicación","Tiempo de secado","Adherencia","Apariencia y color","Resistencia"];
+$('#crit').innerHTML=C.map((c,i)=>`<div><label class="mu">${c}</label><select id="c${i}">${[1,2,3,4,5].map(n=>`<option ${n==3?'selected':''}>${n}</option>`).join('')}</select></div>`).join('');
+function renderL(){$('#mt').innerHTML=S.lab.map((m,i)=>{const a=(m.v.reduce((x,y)=>x+y,0)/6).toFixed(1);return `<tr><td><b>${esc(m.n)}</b><div class="mu">${esc(m.o)}</div></td><td>${m.s}</td>${m.v.map(v=>`<td>${v}</td>`).join('')}<td><b>${a}</b></td><td><a href="#" data-d="${i}">✕</a></td></tr>`}).join('')||'<tr><td class="mu">Aún no hay muestras.</td></tr>'}
+$('#ma').onclick=()=>{const n=$('#mn').value.trim();if(!n)return;S.lab.push({n,s:$('#ms').value,o:$('#mo').value,v:C.map((_,i)=>+$('#c'+i).value)});$('#mn').value=$('#mo').value='';save();renderL()};
+$('#mt').onclick=e=>{if(e.target.dataset.d!=null){e.preventDefault();S.lab.splice(+e.target.dataset.d,1);save();renderL()}};
+function renderC(){let t=0;$('#ct').innerHTML=S.cost.map((c,i)=>{const s=c.q*c.p;t+=s;return `<tr><td>${esc(c.n)}</td><td>${c.q}</td><td>$${c.p.toFixed(2)}</td><td>$${s.toFixed(2)}</td><td><a href="#" data-c="${i}">✕</a></td></tr>`}).join('');$('#tot').textContent='$'+t.toFixed(2);
+const l=+$('#lt').value,p=+$('#pc').value;$('#cmp').textContent=l>0&&p>0&&t>=0?`Mezcla natural: $${(t/l).toFixed(2)}/L frente a $${p.toFixed(2)}/L comercial → ${t/l<p?'ahorro de $'+(p-t/l).toFixed(2)+' por litro':'resulta más cara por $'+(t/l-p).toFixed(2)+' por litro'}.`:'Captura litros y precio comercial para comparar.'}
+$('#ca').onclick=()=>{const n=$('#cn').value.trim(),q=+$('#cq').value,p=+$('#cp').value;if(!n||q<=0||p<0)return;S.cost.push({n,q,p});$('#cn').value=$('#cq').value=$('#cp').value='';save();renderC()};
+$('#ct').onclick=e=>{if(e.target.dataset.c!=null){e.preventDefault();S.cost.splice(+e.target.dataset.c,1);save();renderC()}};
+$('#lt').oninput=$('#pc').oninput=renderC;
+const E=[[1,"Presentación del proyecto y problemática"],[2,"Antecedentes históricos del nopal"],[2,"Participación comunitaria y propuesta de solución"],[3,"Procedimiento y presentación de las muestras"],[2,"Resultados, conclusiones y beneficios para la escuela"]];
+let el=0,tm=null;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function tick(){const rem=600-el;$('#clk').textContent=fmt(Math.max(rem,0));let a=0,cur=-1;E.forEach((x,i)=>{if(cur<0&&el<(a+=x[0]*60))cur=i});$('#seg').textContent=cur<0?'Tiempo agotado':`Ahora: ${E[cur][1]}`;$('#clk').style.color=rem<=60?'var(--ac2)':'';$('#et').innerHTML=E.map((x,i)=>`<tr style="${i==cur?'font-weight:700;color:var(--ac)':''}"><td>${x[0]} min</td><td>${x[1]}</td></tr>`).join('');if(rem<=0){clearInterval(tm);tm=null;$('#st').textContent='▶ Iniciar'}}
+$('#st').onclick=()=>{if(tm){clearInterval(tm);tm=null;$('#st').textContent='▶ Continuar'}else{if(el>=600)el=0;tm=setInterval(()=>{el++;tick()},1000);$('#st').textContent='⏸ Pausar'}};
+$('#rs').onclick=()=>{clearInterval(tm);tm=null;el=0;$('#st').textContent='▶ Iniciar';tick()};
+['a1','a2','a3','cm','ce'].forEach(k=>{$('#'+k).value=S.txt[k]||'';$('#'+k).oninput=e=>{S.txt[k]=e.target.value;save()}});
+const CC=["Claridad de la problemática","Investigación histórica","Participación del equipo","Calidad de la muestra","Claridad de la exposición"];
+$('#cc').innerHTML=CC.map((c,i)=>`<div class="row"><span>${c}</span><select data-o="${i}">${[1,2,3,4,5].map(n=>`<option ${S.co[i]==n?'selected':''}>${n}</option>`).join('')}</select></div>`).join('');
+$('#cc').onchange=e=>{if(e.target.dataset.o!=null){S.co[e.target.dataset.o]=e.target.value;save()}};
+$('#clr').onclick=()=>{if(document.activeElement.dataset.sure){try{localStorage.removeItem('nopal')}catch(e){}location.reload()}else{$('#clr').dataset.sure=1;$('#clr').textContent='Toca otra vez para confirmar'}};
+renderF();renderE();renderL();renderC();tick();
+const h=location.hash.slice(1);go(tabs.some(t=>t[0]==h)?h:'inicio');
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(tabs.some(t=>t[0]==h))go(h)});
+</script></body></html>
